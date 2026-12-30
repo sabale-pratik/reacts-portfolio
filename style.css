@@ -4,14 +4,19 @@
 @font-face{font-family:Grotesk;src:url(fonts/grotesk-600.woff2) format('woff2');font-weight:600;font-display:swap}
 
 :root{
-  --ink:#0e1116; --panel:#161c25; --panel2:#1c2430;
-  --gold:#f3bf4c; --teal:#5ce0c6; --bone:#ece6d8; --mute:#8a94a6;
-  --line:rgba(243,191,76,.18);
+  --ink:#140406; --panel:#241014; --panel2:#30151a;
+  --gold:#f3bf4c; --teal:#5ce0c6; --bone:#f0e3df; --mute:#b08a8f;
+  --line:rgba(243,191,76,.16);
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{
-  background:var(--ink); color:var(--bone);
+  background:
+    radial-gradient(90% 55% at 70% 18%, rgba(150,22,26,.38), transparent 60%),
+    radial-gradient(70% 45% at 20% 70%, rgba(90,10,16,.30), transparent 65%),
+    var(--ink);
+  background-attachment:fixed;
+  color:var(--bone);
   font-family:Grotesk,system-ui,sans-serif; line-height:1.55;
   -webkit-font-smoothing:antialiased; overflow-x:hidden;
 }
@@ -53,24 +58,29 @@ h1{font-size:clamp(2.7rem,7vw,5.1rem);margin-bottom:22px}
 .smoke-stage{position:relative;width:min(100%,440px);aspect-ratio:756/1344;
   display:flex;align-items:flex-end;justify-content:center;isolation:isolate}
 .smoke-stage .hint{position:absolute;bottom:-34px;left:0;right:0}
-.glow{position:absolute;z-index:0;width:72%;height:62%;top:14%;left:14%;border-radius:50%;
-  background:radial-gradient(circle,rgba(243,191,76,.28),rgba(243,191,76,0) 68%);
-  filter:blur(26px);transition:transform .25s ease-out}
-.smoke{position:absolute;z-index:1;border-radius:50%;pointer-events:none;mix-blend-mode:screen;opacity:.5}
-.smoke.s1{width:120%;height:70%;bottom:2%;left:-10%;
-  background:radial-gradient(60% 55% at 40% 60%,rgba(120,110,150,.22),transparent 70%);
+.glow{position:absolute;z-index:0;width:80%;height:66%;top:10%;left:10%;border-radius:50%;
+  background:radial-gradient(circle,rgba(210,40,40,.42),rgba(150,20,24,0) 68%);
+  filter:blur(30px);transition:transform .25s ease-out}
+.smoke{position:absolute;z-index:1;border-radius:50%;pointer-events:none;mix-blend-mode:screen;opacity:.6}
+.smoke.s1{width:125%;height:75%;bottom:0;left:-12%;
+  background:radial-gradient(60% 55% at 42% 58%,rgba(190,30,34,.32),transparent 70%);
   animation:drift1 14s ease-in-out infinite alternate}
-.smoke.s2{width:110%;height:60%;bottom:0;right:-8%;
-  background:radial-gradient(55% 55% at 60% 55%,rgba(92,224,198,.12),transparent 70%);
+.smoke.s2{width:115%;height:65%;top:2%;right:-10%;
+  background:radial-gradient(55% 55% at 60% 45%,rgba(120,14,20,.3),transparent 72%);
   animation:drift2 18s ease-in-out infinite alternate}
 @keyframes drift1{to{transform:translate(6%,-4%) scale(1.1)}}
-@keyframes drift2{to{transform:translate(-5%,-3%) scale(1.08)}}
+@keyframes drift2{to{transform:translate(-5%,3%) scale(1.08)}}
 .hero-char{position:relative;z-index:2;width:100%;height:auto;
   filter:drop-shadow(0 30px 45px rgba(0,0,0,.55));transition:transform .2s ease-out;will-change:transform}
+/* red smoke wash over the portrait's own dark backdrop (screen lifts shadows toward red, spares the bright face) */
+.tint{position:absolute;inset:0;z-index:3;pointer-events:none;mix-blend-mode:screen;
+  background:
+    radial-gradient(58% 62% at 50% 42%, rgba(60,2,4,0) 40%, rgba(150,18,22,.5) 78%, rgba(90,8,12,.62) 100%),
+    radial-gradient(120% 90% at 50% 100%, rgba(170,24,28,.4), transparent 60%)}
 .hint{text-align:center;color:var(--mute);font-size:.84rem;padding:12px 4px 4px}
 
 /* ticker */
-.ticker{border-block:1px solid var(--line);overflow:hidden;background:#11151c;padding:14px 0}
+.ticker{border-block:1px solid var(--line);overflow:hidden;background:#1b080b;padding:14px 0}
 .ticker-run{display:flex;align-items:center;gap:30px;width:max-content;
   font-family:Fraunces;font-size:1.25rem;color:#d8d0bf;animation:scroll 26s linear infinite}
 .ticker-run i{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);flex:none}
